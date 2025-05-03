@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: web_db
+    volumes:
+      - bma-postgres-data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: bma-training-demo
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    env_file:
+      - .env
+volumes:
+  bma-postgres-data:
