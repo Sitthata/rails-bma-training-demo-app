@@ -1,0 +1,29 @@
+<section class="container mx-auto p-4">
+  <div class="flex items-center justify-between">
+    <h1 class="text-3xl">คลังหลักสูตร</h1>
+    <%= link_to 'เพิ่มหลักสูตร', course_new_path, class: 'btn btn-primary' %>
+  </div>
+  <div class="flex items-center justify-between mt-4">
+    <div class="form-control mt-4">
+      <input type="text" placeholder="ค้นหาหลักสูตร" class="input input-bordered" id="search-input">
+    </div>
+    <div class="form-control mt-4">
+      <select class="select select-bordered" id="filter-select">
+        <option value="">เลือกประเภท</option>
+        <option value="all">ทั้งหมด</option>
+        <option value="undergraduate">ปริญญาตรี</option>
+        <option value="graduate">ปริญญาโท</option>
+      </select>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+    <% @courses.each do |course| %>
+      <div class="card bg-primary text-primary-content">
+        <div class="card-body">
+          <h2 class="card-title"><%= course.name_en %></h2>
+          <p class="text-sm"><%= course.name_th %></p>
+          <p class="text-sm"><%= course.code %></p>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</section>

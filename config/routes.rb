@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  get "course/index"
+  get "course/new"
+  get "course/create"
   get "page/index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
